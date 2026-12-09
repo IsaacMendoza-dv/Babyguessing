@@ -11,7 +11,8 @@
     window.I18N[lang][key].replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : k === "parents" ? parentsText() : `{${k}}`));
   const locale = () => ({ es: "es-MX", en: "en-US", fil: "fil-PH" })[lang];
   const parse = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const todayLA = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()); // YYYY-MM-DD en Los Angeles
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fmt = (s) => parse(s).toLocaleDateString(locale(), { dateStyle: "long" });
   const short = (d) => d.toLocaleDateString(locale(), { month: "short", day: "numeric" });
   const weekday = (d) => d.toLocaleDateString(locale(), { weekday: "long" });
@@ -48,7 +49,7 @@
 
 
   function renderCountdown() {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const today = parse(todayLA());
     const n = Math.round((parse(cfg.dueDate) - today) / 86400000);
     $("countdown").textContent = n > 1 ? t("countdown", { n }) : n === 1 ? t("countdownOne") : n === 0 ? t("countdownToday") : t("countdownPast");
   }
@@ -104,7 +105,7 @@
         const key = iso(date);
         const n = (board[key] || []).length;
         const full = n >= cfg.maxPerDate;
-        const b = mk("button", "cal-day" + (full ? " full" : "") + (key === cfg.dueDate ? " due" : "") + (key === selected ? " sel" : "") + (key === detailDate ? " detail" : ""));
+        const b = mk("button", "cal-day" + (full ? " full" : "") + (key === cfg.dueDate ? " due" : "") + (key === todayLA() ? " today" : "") + (key === selected ? " sel" : "") + (key === detailDate ? " detail" : ""));
         b.type = "button";
         b.dataset.key = key;
         b.setAttribute("aria-pressed", String(key === selected));
