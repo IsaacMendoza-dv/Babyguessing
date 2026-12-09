@@ -138,9 +138,25 @@
     });
   }
 
+  // Reduce la hoja Carta para que quepa en pantalla (en papel siempre va a tamaño real).
   function fitZoom() {
-    const zoom = Math.min(1, (window.innerWidth - 24) / (8.5 * 96));
-    $("sheets").style.setProperty("--zoom", String(zoom));
+    const scale = Math.min(1, (document.documentElement.clientWidth - 16) / (8.5 * 96));
+    $("sheets").style.setProperty("--s", String(Math.max(scale, 0.2)));
+  }
+
+  // Ajusta el texto de cada post-it hasta que quepa completo, sin desbordar.
+  function fitText() {
+    const min = mode === "book" ? 10 : 7.5; // pt
+    document.querySelectorAll(".sheet .postit").forEach((p) => {
+      const pt = p.querySelector(".pt");
+      if (!pt) return;
+      let size = parseFloat(getComputedStyle(pt).fontSize) * 0.75; // px -> pt
+      let guard = 60;
+      while (pt.scrollHeight > pt.clientHeight + 1 && size > min && guard-- > 0) {
+        size -= 0.5;
+        pt.style.fontSize = `${size}pt`;
+      }
+    });
   }
 
   async function render() {
@@ -148,7 +164,7 @@
     box.textContent = "";
     if (!msgs.length) return;
     const sheets = mode === "book" ? buildBook() : buildPoster();
-    sheets.forEach((s) => box.append(s));
+    sheets.forEach((s) => { const wrap = el("div", "sheet-box"); wrap.append(s); box.append(wrap); });
     document.title = `${t(mode === "book" ? "coverTitle" : "posterTitle")}`;
     fitZoom();
     ready = false;
@@ -157,6 +173,7 @@
       await document.fonts.ready;
       await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     } catch { /* si falla la espera, igual dejamos imprimir */ }
+    fitText();
     ready = true;
     $("print").disabled = false;
   }

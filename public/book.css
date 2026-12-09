@@ -20,10 +20,13 @@ body.book-page { background:#e9edf7; animation:none; min-height:100vh; padding-b
 #state a { color:var(--brand); }
 
 /* ---------- Sheets ---------- */
-.sheets { display:grid; justify-content:center; gap:1.2rem; padding:1.2rem .6rem; zoom:var(--zoom,1); }
+.sheets { --s:1; display:grid; justify-content:center; gap:1.2rem; padding:1.2rem 0; }
+.sheet-box { width:calc(8.5in * var(--s)); height:calc(10.98in * var(--s)); overflow:hidden; }
+.sheet-box > .sheet { transform:scale(var(--s)); transform-origin:0 0; }
+/* El sitio anima todas las <section>; en las hojas eso anulaba la escala. */
+.sheet { animation:none !important; backdrop-filter:none; border-radius:0; }
 .sheet { position:relative; box-sizing:border-box; width:8.5in; height:10.98in; overflow:hidden; background:#fff; color:var(--ink);
-  font-family:var(--font-body); box-shadow:0 8px 30px rgba(39,48,74,.28); break-after:page; page-break-after:always; }
-.sheet:last-child { break-after:auto; page-break-after:auto; }
+  font-family:var(--font-body); box-shadow:0 8px 30px rgba(39,48,74,.28); }
 
 /* Post-its inside sheets: override the website's animated versions */
 .sheet .postit { position:relative; box-sizing:border-box; opacity:1; animation:none; transition:none; min-height:0; margin:0;
@@ -59,7 +62,7 @@ body.book-page { background:#e9edf7; animation:none; min-height:100vh; padding-b
 /* ---------- Message pages ---------- */
 .msgs { display:flex; flex-direction:column; padding:.55in .6in .45in; background:#fffdf8; }
 .msgs .m-head { margin:0; height:.4in; text-align:center; font-family:var(--font-display); font-weight:600; font-size:15pt; color:var(--brand); }
-.msgs .m-grid { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr); gap:.34in .42in; padding:.14in .04in 0; }
+.msgs .m-grid { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:repeat(3,minmax(0,1fr)); min-height:0; gap:.34in .42in; padding:.14in .04in 0; }
 .msgs .m-foot { margin:0; padding-top:.08in; text-align:center; font-size:10pt; color:#8a92ad; }
 .msgs .s0 .pt { font-size:25pt; } .msgs .s1 .pt { font-size:21pt; } .msgs .s2 .pt { font-size:17.5pt; } .msgs .s3 .pt { font-size:15pt; }
 .msgs .ps { font-size:17pt; }
@@ -82,7 +85,7 @@ body.book-page { background:#e9edf7; animation:none; min-height:100vh; padding-b
 .poster .p-head { flex:none; padding:.1in .2in .08in; text-align:center; border-radius:.14in; background:#fffdf6; box-shadow:0 .04in .1in rgba(0,0,0,.25); transform:rotate(-.5deg); }
 .poster .p-head h2 { margin:0; font-family:var(--script); font-weight:700; font-size:34pt; line-height:1; color:var(--brand); }
 .poster .p-head p { margin:.02in 0 0; font-family:var(--font-display); font-weight:500; font-size:11pt; color:#4a5272; }
-.poster .p-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); gap:.24in .22in; padding-top:.1in; }
+.poster .p-grid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); gap:.24in .22in; padding-top:.1in; }
 .poster .postit { padding:.2in .13in .08in; }
 .poster .s0 .pt { font-size:15pt; } .poster .s1 .pt { font-size:12pt; } .poster .s2 .pt { font-size:10.5pt; } .poster .s3 .pt { font-size:9pt; }
 .poster .ps { font-size:11pt; }
@@ -93,7 +96,9 @@ body.book-page { background:#e9edf7; animation:none; min-height:100vh; padding-b
 @media print {
   html, body { background:#fff !important; padding:0 !important; margin:0 !important; }
   .no-print, .toolbar { display:none !important; }
-  .sheets { zoom:1 !important; display:block; padding:0; gap:0; }
+  .sheets { --s:1 !important; display:block; padding:0; gap:0; }
+  .sheet-box { width:8.5in; height:10.98in; break-after:page; page-break-after:always; }
+  .sheet-box:last-child { break-after:auto; page-break-after:auto; }
   .sheet { box-shadow:none !important; margin:0; }
 }
 @media (max-width:640px) {
