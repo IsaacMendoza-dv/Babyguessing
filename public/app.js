@@ -11,6 +11,7 @@
     window.I18N[lang][key].replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : k === "parents" ? parentsText() : `{${k}}`));
   const locale = () => ({ es: "es-MX", en: "en-US", fil: "fil-PH" })[lang];
   const parse = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  const isPast = (key) => key < todayLA(); // YYYY-MM-DD compara bien como texto
   const todayLA = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()); // YYYY-MM-DD en Los Angeles
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fmt = (s) => parse(s).toLocaleDateString(locale(), { dateStyle: "long" });
@@ -105,11 +106,13 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
         const key = iso(date);
         const n = (board[key] || []).length;
         const full = n >= cfg.maxPerDate;
-        const b = mk("button", "cal-day" + (full ? " full" : "") + (key === cfg.dueDate ? " due" : "") + (key === todayLA() ? " today" : "") + (key === selected ? " sel" : "") + (key === detailDate ? " detail" : ""));
+        const past = isPast(key);
+        const b = mk("button", "cal-day" + (past ? " past" : "") + (full ? " full" : "") + (key === cfg.dueDate ? " due" : "") + (key === todayLA() ? " today" : "") + (key === selected ? " sel" : "") + (key === detailDate ? " detail" : ""));
         b.type = "button";
+        b.disabled = past; // un dia que ya paso no se puede elegir
         b.dataset.key = key;
         b.setAttribute("aria-pressed", String(key === selected));
-        b.setAttribute("aria-label", `${fmt(key)}, ${t("calOf", { n, max: cfg.maxPerDate })}${full ? `, ${t("full")}` : ""}${key === cfg.dueDate ? `, ${t("dueDate")}` : ""}`);
+        b.setAttribute("aria-label", `${fmt(key)}, ${t("calOf", { n, max: cfg.maxPerDate })}${past ? `, ${t("past")}` : ""}${full ? `, ${t("full")}` : ""}${key === cfg.dueDate ? `, ${t("dueDate")}` : ""}`);
         b.append(mk("span", "n", String(day)));
         const dots = mk("span", "dots");
         for (let i = 0; i < cfg.maxPerDate; i++) dots.append(mk("i", i < n ? "on" : ""));
@@ -158,11 +161,13 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
       const key = iso(d);
       const guesses = board[key] || [];
       const full = guesses.length >= cfg.maxPerDate;
+      const past = isPast(key);
       const tr = document.createElement("tr");
       tr.setAttribute("role", "row");
       if (!settled) tr.style.animationDelay = `${Math.min(body.children.length * 25, 900)}ms`;
       if (key === cfg.dueDate) tr.className = "due";
       if (key === selected) tr.className += " sel";
+      if (past) tr.classList.add("past");
 
       const cells = [short(d), cap(weekday(d))].map((txt, i) => { const td = document.createElement("td"); td.className = i ? "c-day" : "c-date"; td.textContent = txt; return td; });
       const who = document.createElement("td");
@@ -174,8 +179,8 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
       const b = document.createElement("button");
       b.type = "button";
       b.className = "pick";
-      b.disabled = full;
-      b.textContent = full ? t("full") : key === selected ? t("picked") : t("pick");
+      b.disabled = full || past;
+      b.textContent = past ? t("past") : full ? t("full") : key === selected ? t("picked") : t("pick");
       b.setAttribute("aria-pressed", String(key === selected));
       b.setAttribute("aria-label", `${t("pick")}: ${fmt(key)}`);
       b.addEventListener("click", () => {
@@ -222,7 +227,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
       const v = $("email").value.trim();
       return !v ? "errEmailEmpty" : EMAIL_RE.test(v) ? null : "errEmailInvalid";
     },
-    date: () => (selected ? null : "errDate")
+    date: () => (!selected ? "errDate" : isPast(selected) ? "errDatePast" : null)
   };
   function validate(field) {
     const key = validators[field]();

@@ -494,3 +494,14 @@ a.btn-ghost { display:inline-flex; align-items:center; text-decoration:none; }
 
 .cal-day.today { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
 .cal-day.today .n { color:var(--accent); }
+
+/* ---------- Past days: crossed out and locked ---------- */
+.cal-day.past { background:#f1f2f8; border-color:#e4e7f1; color:#9aa2bb; box-shadow:none; cursor:not-allowed; }
+.cal-day.past .n { text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:#b5bdd6; }
+.cal-day.past .dots { opacity:.3; }
+.cal-day.past::after { content:""; position:absolute; inset:5px; pointer-events:none;
+  background:linear-gradient(to top right, transparent calc(50% - 1px), rgba(176,0,32,.38) calc(50% - 1px), rgba(176,0,32,.38) calc(50% + 1px), transparent calc(50% + 1px)); }
+.cal-day.past:hover { transform:none; border-color:#e4e7f1; box-shadow:none; }
+tbody tr.past td { color:#9aa2bb; }
+tbody tr.past td.c-date, tbody tr.past td.c-day, tbody tr.past td.c-who { text-decoration:line-through; text-decoration-color:#b5bdd6; }
+tbody tr.past td.c-act { text-decoration:none; }
