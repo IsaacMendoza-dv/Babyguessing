@@ -487,3 +487,7 @@ dialog.reader::backdrop { background:rgba(30,18,6,.7); }
 .reader-close { display:block; margin:0 auto; background:#fff; }
 @media (max-width:640px) { .reader .postit-text { font-size:1.8rem; } .msg-tools input { flex-basis:100%; } }
 @media (prefers-reduced-motion: reduce) { .reader .postit.flip { animation:none !important; } }
+
+/* ---------- Admin: actions row + link buttons ---------- */
+.admin-actions { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+a.btn-ghost { display:inline-flex; align-items:center; text-decoration:none; }

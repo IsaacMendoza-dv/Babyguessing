@@ -17,7 +17,7 @@
       notConfigured: "El envío de correos no está configurado todavía. Agrega RESEND_API_KEY y FROM_EMAIL en Vercel y redespliega.",
       sandboxHint: "Si usas Resend sin dominio propio, solo puede enviar al correo con el que creaste tu cuenta de Resend.",
       all: "Todas las apuestas", csv: "Descargar CSV", empty: "Aún no hay apuestas.", spots: "{n}/{max} lugares",
-      msgsTitle: "💌 Mensajes para los papás", msgsEmpty: "Aún no hay mensajes.", msgsCsv: "Descargar mensajes (CSV)", del: "Borrar", delConfirm: "¿Seguro?",
+      bookLink: "📖 Libro y póster", msgsTitle: "💌 Mensajes para los papás", msgsEmpty: "Aún no hay mensajes.", msgsCsv: "Descargar mensajes (CSV)", del: "Borrar", delConfirm: "¿Seguro?",
       msgsSearch: "Buscar por nombre o mensaje…", msgsCount: "{n} mensajes", msgsFound: "{n} de {total} mensajes", msgsNoResults: "No hay mensajes con esa búsqueda.",
       pageInfo: "Página {p} de {n}", prev: "Anterior", next: "Siguiente", closeBtn: "Cerrar"
     },
@@ -35,7 +35,7 @@
       notConfigured: "Email sending is not set up yet. Add RESEND_API_KEY and FROM_EMAIL in Vercel and redeploy.",
       sandboxHint: "With Resend and no custom domain, it can only send to the email you used to sign up for Resend.",
       all: "All guesses", csv: "Download CSV", empty: "No guesses yet.", spots: "{n}/{max} spots",
-      msgsTitle: "💌 Messages for the parents", msgsEmpty: "No messages yet.", msgsCsv: "Download messages (CSV)", del: "Delete", delConfirm: "Sure?",
+      bookLink: "📖 Book & poster", msgsTitle: "💌 Messages for the parents", msgsEmpty: "No messages yet.", msgsCsv: "Download messages (CSV)", del: "Delete", delConfirm: "Sure?",
       msgsSearch: "Search by name or message…", msgsCount: "{n} messages", msgsFound: "{n} of {total} messages", msgsNoResults: "No messages match your search.",
       pageInfo: "Page {p} of {n}", prev: "Previous", next: "Next", closeBtn: "Close"
     },
@@ -53,7 +53,7 @@
       notConfigured: "Hindi pa naka-set up ang pagpapadala ng email. Idagdag ang RESEND_API_KEY at FROM_EMAIL sa Vercel at i-redeploy.",
       sandboxHint: "Kung walang sariling domain sa Resend, sa email lang na ginamit mo sa pag-sign up ito makakapagpadala.",
       all: "Lahat ng hula", csv: "I-download ang CSV", empty: "Wala pang hula.", spots: "{n}/{max} na lugar",
-      msgsTitle: "💌 Mga mensahe para sa mga magulang", msgsEmpty: "Wala pang mensahe.", msgsCsv: "I-download ang mga mensahe (CSV)", del: "Burahin", delConfirm: "Sigurado ka?",
+      bookLink: "📖 Libro at poster", msgsTitle: "💌 Mga mensahe para sa mga magulang", msgsEmpty: "Wala pang mensahe.", msgsCsv: "I-download ang mga mensahe (CSV)", del: "Burahin", delConfirm: "Sigurado ka?",
       msgsSearch: "Maghanap ayon sa pangalan o mensahe…", msgsCount: "{n} mensahe", msgsFound: "{n} sa {total} na mensahe", msgsNoResults: "Walang mensaheng tumugma sa hinahanap mo.",
       pageInfo: "Pahina {p} ng {n}", prev: "Nakaraan", next: "Susunod", closeBtn: "Isara"
     }
@@ -93,6 +93,7 @@
     $("csv").textContent = t("csv");
     $("msgsTitle").textContent = t("msgsTitle");
     $("msgsCsv").textContent = t("msgsCsv");
+    $("bookLink").textContent = t("bookLink");
     $("msgSearch").placeholder = t("msgsSearch");
     $("msgSearchLabel").textContent = t("msgsSearch");
     ["pagePrev", "readerPrev"].forEach((id) => $(id).setAttribute("aria-label", t("prev")));
